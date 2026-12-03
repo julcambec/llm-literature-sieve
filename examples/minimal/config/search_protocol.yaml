@@ -27,6 +27,8 @@ concept_sets:
 
 blocks:
   A:
+    looks_for: Studies of potted plants and indoor air quality in offices
+    in_if: It measures VOCs or another air-quality outcome with plants present.
     questions: [Q1]
     contributions: [C1]
     start_year: 2015
@@ -47,6 +49,15 @@ blocks:
     start_year: null
     formula: null
 
+eligibility:
+  general:
+    include:
+      - English language.
+      - Within the block's years.
+    exclude:
+      - {criterion: Editorials and letters without data, exclusion_reason: other}
+      - {criterion: Outdoor air only, exclusion_reason: off_topic, except_blocks: [B]}
+
 non_database_sources:
   R:
     queries: ['"plant sensor"', '"indoor air dataset"']
@@ -61,3 +72,32 @@ planned_searches:
   - {search_id: S003, block: B, source: pubmed,   search_type: database,   acquisition: importer}
   - {search_id: S004, block: R, source: github,   search_type: repository, acquisition: importer}
   - {search_id: S005, block: L, source: other,    search_type: llm_agent,  acquisition: hand, query_file: prompts/S005.md}
+
+recall:
+  match_on: [doi, pmid]
+  seeds:
+    - id: virtanen2019
+      short_cite: Virtanen 2019
+      title: Potted plants and VOCs in open-plan offices
+      doi: 10.1000/EXAMPLE.2019.001
+      expected_in: [A]
+    - id: doe2021
+      short_cite: Doe 2021
+      title: Sensor networks for indoor air
+      doi: 10.9999/not-in-any-export
+      alt_ids: {pmid: '30000002'}
+      expected_in: [A, R]
+      manual_check:
+        R: Repository exports carry no DOIs; look for "indoor air sensor" by hand.
+    - id: handbook2020
+      short_cite: Working Group 2020
+      title: 'Houseplants: A Handbook'
+      doi: 10.9999/handbook
+      expected_in: [A]
+    - id: lost2018
+      short_cite: Lost 2018
+      title: A paper no search finds
+      doi: 10.9999/lost
+      alt_ids: {pmcid: PMC123}
+      expected_in: [A]
+  blocks_without_seeds: [B]
